@@ -20,10 +20,13 @@ function Turn_Left () {
 }
 input.onSound(DetectedSound.Loud, function () {
     while (true) {
-        if (minibit.sonar(mbPingUnit.Centimeters) < 5) {
-            minibit.rotate(mbRobotDirection.Left, 24)
+        if (minibit.sonar(mbPingUnit.Centimeters) > 4) {
+            minibit.setLedColor(0xff0000)
+            minibit.goms(mbDirection.Forward, 60, 200)
         } else {
-            minibit.go(mbDirection.Forward, 60)
+            minibit.rotatems(mbRobotDirection.Left, 60, 400)
+            minibit.ledClear()
+            minibit.stop(mbStopMode.Brake)
         }
     }
 })
@@ -45,3 +48,6 @@ input.onButtonPressed(Button.B, function () {
 })
 minibit.mbBias(mbRobotDirection.Right, 10)
 input.setSoundThreshold(SoundThreshold.Loud, 238)
+loops.everyInterval(2000, function () {
+	
+})
